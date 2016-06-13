@@ -9,7 +9,7 @@
     "deploymentSystem": "data.iplantcollaborative.org",
     "executionSystem": "stampede-08012015-2026-bbt4k0",
     "executionType": "HPC",
-    "helpURI": "https://bitbucket.org/MAVERICLab/stampede-ClusterGenomes",
+    "helpURI": "https://bitbucket.org/MAVERICLab/stampede-clustergenomes",
     "inputs": [
         {
             "details": {
@@ -29,7 +29,7 @@
                 "ontology": []
             },
             "value": {
-                "default": "agave://data.iplantcollaborative.org/shared/iplantcollaborative/example_data/clustergenomes/NC_000913.fna",
+                "default": "agave://data.iplantcollaborative.org/shared/iVirus/ExampleData/ClusterGenomes",
                 "enquote": false,
                 "order": 0,
                 "required": true,
@@ -61,7 +61,7 @@
                 "ontology": []
             },
             "value": {
-                "default": "1",
+                "default": "90",
                 "enquote": false,
                 "order": 0,
                 "required": false,
@@ -85,7 +85,7 @@
                 "ontology": []
             },
             "value": {
-                "default": "1",
+                "default": "95",
                 "enquote": false,
                 "order": 0,
                 "required": false,
