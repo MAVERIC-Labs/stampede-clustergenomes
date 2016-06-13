@@ -1,0 +1,27 @@
+module load intel/15.0.2 perl/5.16.2
+module load mummer/3.23
+
+# Unpack the bin.tgz file
+tar -xvf bin.tgz
+
+# Extend paths
+export PATH=$PATH:"$PWD/bin"
+
+# Inputs
+fasta=${fasta}
+
+# Args
+ARGS=""
+
+# Args
+coverage=${coverage}
+identity=${identity}
+
+ARGS="${ARGS} -f ${fasta} -c ${coverage} -i ${identity}"
+
+# Run the actual program
+echo Cluster_genomes.pl ${ARGS}
+Cluster_genomes.pl ${ARGS}
+
+# Cleanup
+rm -rf bin/
