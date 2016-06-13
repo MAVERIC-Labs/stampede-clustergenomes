@@ -15,14 +15,14 @@
 module load intel/15.0.2 perl/5.16.2
 module load mummer/3.23
 
-# Unpack the bin.tgz file
-tar -xvf bin.tgz
+# A single script file, too small to bother with compression
+#tar -xvf bin.tgz
 
 # Extend paths
 export PATH=$PATH:"$PWD/bin"
 
 # Inputs
-fasta="${PWD}/test/genomes.fasta"
+fasta="${PWD}/test/Marcellus_viral_contigs.fasta"
 
 # Args
 ARGS=""
