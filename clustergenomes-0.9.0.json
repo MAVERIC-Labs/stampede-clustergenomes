@@ -61,7 +61,7 @@
                 "ontology": []
             },
             "value": {
-                "default": "90",
+                "default": "80",
                 "enquote": false,
                 "order": 0,
                 "required": false,
