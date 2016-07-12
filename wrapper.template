@@ -1,3 +1,7 @@
+module load intel/15.0.2 mvapich2/2.1 python/2.7.9
+
+chmod +x $PWD/bin/*
+
 # Extend paths
 export PATH=$PATH:"$PWD/bin"
 
@@ -13,8 +17,8 @@ identity=${identity}
 ARGS="${ARGS} -f ${fasta} -c ${coverage} -i ${identity}"
 
 # Run the actual program
-echo Cluster_genomes.pl ${ARGS}
-Cluster_genomes.pl ${ARGS} >> cluster_genomes.log 2>&1
+echo Cluster_genomes.py ${ARGS}
+Cluster_genomes.py ${ARGS}
 
 # Cleanup
 rm -rf bin/

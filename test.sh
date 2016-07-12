@@ -12,8 +12,7 @@
 #SBATCH -o test-clustergen.o%j
 #SBATCH -e test-clustergen.e%j
 
-#module load intel/15.0.2 perl/5.16.2
-#module load mummer/3.23
+module load intel/15.0.2 mvapich2/2.1 python/2.7.9
 
 # Extend paths
 export PATH=$PATH:"$PWD/bin"
@@ -31,8 +30,8 @@ identity=95
 ARGS="${ARGS} -f ${fasta} -c ${coverage} -i ${identity}"
 
 # Run the actual program
-echo Cluster_genomes.pl ${ARGS}
-Cluster_genomes.pl ${ARGS} >> cluster_genomes.log 2>&1
+echo Cluster_genomes.py ${ARGS}
+Cluster_genomes.py ${ARGS}
 
 # Cleanup
 #rm -rf bin/
