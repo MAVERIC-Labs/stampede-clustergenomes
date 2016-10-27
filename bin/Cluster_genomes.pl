@@ -33,7 +33,7 @@ if (-e $mummer_file_out){
 }
 else{
 	print "comparing the contigs with mummer -> $mummer_file_out\n";
-	$cmd="$nucmer_path --coords --maxmatch $fasta_file $fasta_file -p $mummer_file";
+	$cmd="$nucmer_path --coords --maxmatch --nooptimize $fasta_file $fasta_file -p $mummer_file";
 	print "Running nucmer : $cmd\n";
 	$out=`$cmd`;
 	print "$out\n";
@@ -106,6 +106,8 @@ foreach my $genome (sort {$seq_len{$b} <=> $seq_len{$a}} keys %seq_len){
 	print "$genome - length $seq_len{$genome} - th will be $th_c bp / $th_match matches\n";
 	foreach my $seed (keys %store_seeds){
 		if (defined($store{$genome}{$seed})){
+			$store{$genome}{$seed}{"match"}/=2; # Because we took hits of A vs B and B vs A
+			$store{$genome}{$seed}{"cover"}/=2; # Same thing
 			if ($store{$genome}{$seed}{"match"}>=$th_match && $store{$genome}{$seed}{"cover"}>=$th_c){
 				my $id_temp=$store{$genome}{$seed}{"match"}/$store{$genome}{$seed}{"cover"}*100;
 				if ($id_temp>$id){
