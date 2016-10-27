@@ -80,12 +80,12 @@ while(<$tsv>){
 		my $seed_c=$tab[6];
 		my $query=$tab[12];
 		my $query_c=$tab[7];
-		if ($seq_len{$tab[12]}>$seq_len{$tab[11]}){
-			$seed=$tab[12];
-			$seed_c=$tab[7];
-			$query=$tab[11];
-			$query_c=$tab[6];
-		}
+#		if ($seq_len{$tab[12]}>$seq_len{$tab[11]}){
+#			$seed=$tab[12];
+#			$seed_c=$tab[7];
+#			$query=$tab[11];
+#			$query_c=$tab[6];
+#		}
 		$store{$query}{$seed}{"match"}+=$query_c*$pcent/100;
 		$store{$query}{$seed}{"cover"}+=$query_c;
 		print "##\n";
@@ -106,8 +106,6 @@ foreach my $genome (sort {$seq_len{$b} <=> $seq_len{$a}} keys %seq_len){
 	print "$genome - length $seq_len{$genome} - th will be $th_c bp / $th_match matches\n";
 	foreach my $seed (keys %store_seeds){
 		if (defined($store{$genome}{$seed})){
-			$store{$genome}{$seed}{"match"}/=2; # Because we took hits of A vs B and B vs A
-			$store{$genome}{$seed}{"cover"}/=2; # Same thing
 			if ($store{$genome}{$seed}{"match"}>=$th_match && $store{$genome}{$seed}{"cover"}>=$th_c){
 				my $id_temp=$store{$genome}{$seed}{"match"}/$store{$genome}{$seed}{"cover"}*100;
 				if ($id_temp>$id){
