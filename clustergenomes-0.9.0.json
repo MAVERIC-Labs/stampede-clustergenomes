@@ -1,107 +1,104 @@
-{   "available": true,
-    "checkpointable": false,
-    "defaultMaxRunTime": "04:00:00",
-    "defaultMemoryPerNode": 32,
-    "defaultNodeCount": 1,
-    "defaultProcessorsPerNode": 16,
-    "defaultQueue": "serial",
-    "deploymentPath": "bbolduc-iplant-2015/applications/stampede-clustergenomes/",
-    "deploymentSystem": "data.iplantcollaborative.org",
-    "executionSystem": "stampede-08012015-2026-bbt4k0",
-    "executionType": "HPC",
-    "helpURI": "https://bitbucket.org/MAVERICLab/stampede-clustergenomes",
-    "inputs": [
-        {
-            "details": {
-                "argument": null,
-                "description": "FASTA-formatted sequence file containing sequences to be clustered.",
-                "label": "FASTA file of genomes to cluster.",
-                "repeatArgument": false,
-                "showArgument": false
-            },
-            "id": "fasta",
-            "semantics": {
-                "fileTypes": [
-                    "TEXT-0", "FASTA-0"
-                ],
-                "maxCardinality": 1,
-                "minCardinality": 1,
-                "ontology": []
-            },
-            "value": {
-                "default": "agave://data.iplantcollaborative.org/shared/iVirus/ExampleData/ClusterGenomes",
-                "enquote": false,
-                "order": 0,
-                "required": true,
-                "visible": true
-            }
-        }
-    ],
-    "isPublic": false,
-    "label": "ClusterGenomes",
-    "longDescription": "ClusterGenomes is a perl-powered script that clusters genomes.",
-    "modules": ["purge", "load TACC"],
-    "name": "ClusterGenomes",
-    "ontology": ["http://sswapmeet.sswap.info/agave/apps/Application"],
-    "outputs": [],
-    "parallelism": "SERIAL",
-    "parameters": [
-        {
-            "details": {
-                "argument": null,
-                "description": "Coverage.",
-                "label": "Coverage (0-100).",
-                "repeatArgument": false,
-                "showArgument": false
-            },
-            "id": "coverage",
-            "semantics": {
-                "maxCardinality": 1,
-                "minCardinality": 1,
-                "ontology": []
-            },
-            "value": {
-                "default": "80",
-                "enquote": false,
-                "order": 0,
-                "required": false,
-                "type": "string",
-                "validator": null,
-                "visible": true
-            }
-        },
-        {
-            "details": {
-                "argument": null,
-                "description": "Identity.",
-                "label": "Identity (0-100).",
-                "repeatArgument": false,
-                "showArgument": false
-            },
-            "id": "identity",
-            "semantics": {
-                "maxCardinality": 1,
-                "minCardinality": 1,
-                "ontology": []
-            },
-            "value": {
-                "default": "95",
-                "enquote": false,
-                "order": 0,
-                "required": false,
-                "type": "string",
-                "validator": null,
-                "visible": true
-            }
-        }
+{
+	"available": true,
+	"checkpointable": false,
+	"defaultMaxRunTime": "12:00:00",
+	"defaultMemoryPerNode": 32,
+	"defaultNodeCount": 1,
+	"defaultProcessorsPerNode": 16,
+	"defaultQueue": "serial",
+	"deploymentPath": "bbolduc-iplant-2015/applications/stampede-clustergenomes/",
+	"deploymentSystem": "data.iplantcollaborative.org",
+	"executionSystem": "stampede-08012015-2026-bbt4k0",
+	"executionType": "HPC",
+	"helpURI": "https://bitbucket.org/MAVERICLab/stampede-clustergenomes",
+	"inputs": [{
+		"details": {
+			"argument": null,
+			"description": "FASTA-formatted sequence file containing sequences to be clustered.",
+			"label": "FASTA file of genomes to cluster",
+			"repeatArgument": false,
+			"showArgument": false
+		},
+		"id": "fasta",
+		"semantics": {
+			"fileTypes": [
+				"TEXT-0", "FASTA-0"
+			],
+			"maxCardinality": 1,
+			"minCardinality": 1,
+			"ontology": []
+		},
+		"value": {
+			"default": "agave://data.iplantcollaborative.org/shared/iVirus/ExampleData/ClusterGenomes",
+			"enquote": false,
+			"order": 0,
+			"required": true,
+			"visible": true
+		}
+	}],
+	"isPublic": false,
+	"label": "ClusterGenomes",
+	"longDescription": "ClusterGenomes is a perl-powered script that clusters genomes.",
+	"modules": ["purge", "load TACC"],
+	"name": "ClusterGenomes",
+	"ontology": ["http://sswapmeet.sswap.info/agave/apps/Application"],
+	"outputs": [],
+	"parallelism": "SERIAL",
+	"parameters": [{
+			"details": {
+				"argument": null,
+				"description": "Coverage",
+				"label": "Coverage (0-100)",
+				"repeatArgument": false,
+				"showArgument": false
+			},
+			"id": "coverage",
+			"semantics": {
+				"maxCardinality": 1,
+				"minCardinality": 1,
+				"ontology": []
+			},
+			"value": {
+				"default": "80",
+				"enquote": false,
+				"order": 0,
+				"required": false,
+				"type": "string",
+				"validator": null,
+				"visible": true
+			}
+		}, {
+			"details": {
+				"argument": null,
+				"description": "Identity",
+				"label": "Identity (0-100)",
+				"repeatArgument": false,
+				"showArgument": false
+			},
+			"id": "identity",
+			"semantics": {
+				"maxCardinality": 1,
+				"minCardinality": 1,
+				"ontology": []
+			},
+			"value": {
+				"default": "95",
+				"enquote": false,
+				"order": 0,
+				"required": false,
+				"type": "string",
+				"validator": null,
+				"visible": true
+			}
+		}
 
-    ],
-    "shortDescription": "ClusterGenomes clusters genomes.",
-    "tags": [
-        "iVirus",
-        "Metagenomics"
-    ],
-    "templatePath": "wrapper.template",
-    "testPath": "test.sh",
-    "version": "0.9.0"
+	],
+	"shortDescription": "ClusterGenomes clusters genomes.",
+	"tags": [
+		"iVirus",
+		"Metagenomics"
+	],
+	"templatePath": "wrapper.template",
+	"testPath": "test.sh",
+	"version": "0.9.0"
 }
