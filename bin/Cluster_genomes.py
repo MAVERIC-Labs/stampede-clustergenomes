@@ -38,7 +38,6 @@ import sys
 import os
 import argparse
 import subprocess
-from pprint import pprint
 
 parser = argparse.ArgumentParser(
     description='Clusters genomes',
@@ -48,9 +47,9 @@ options = parser.add_argument_group('Options')
 options.add_argument('-f', '--fasta', dest='fasta_fn', metavar='DIRECTORY',
                      help='Filename of fasta file to cluster.')
 options.add_argument('-c', '--coverage', dest='coverage', default=80,
-                     help='% of the sequence covered.')
+                     help='Percent of the sequence covered.')
 options.add_argument('-i', '--identity', dest='identity', default=95,
-                     help='% of identity')
+                     help='Percent identity')
 
 results = parser.parse_args()
 
@@ -79,14 +78,14 @@ if __name__ == '__main__':
 
     workdir = os.path.join(cwd, 'Outputs')
 
-    cp_inputs = 'cp {} {}'.format(results.fasta_fn, workdir)
+    cp_inputs = 'cp {0} {1}'.format(results.fasta_fn, workdir)
     execute(cp_inputs)
 
     os.chdir(workdir)
 
     identity = results.identity
     coverage = results.coverage
-    cluster_cmd = 'Cluster_genomes.pl -f {} -c {} -i {}'.format(os.path.basename(results.fasta_fn), coverage, identity)
+    cluster_cmd = 'Cluster_genomes.pl -f {0} -c {1} -i {2}'.format(os.path.basename(results.fasta_fn), coverage, identity)
 
     cluster_stdout, cluster_stderr = execute(cluster_cmd)
 
