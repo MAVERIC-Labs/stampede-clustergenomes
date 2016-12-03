@@ -33,7 +33,7 @@ if (-e $mummer_file_out){
 }
 else{
 	print "comparing the contigs with mummer -> $mummer_file_out\n";
-	$cmd="$nucmer_path --coords --maxmatch $fasta_file $fasta_file -p $mummer_file";
+	$cmd="$nucmer_path --coords --maxmatch --nooptimize $fasta_file $fasta_file -p $mummer_file";
 	print "Running nucmer : $cmd\n";
 	$out=`$cmd`;
 	print "$out\n";
@@ -80,12 +80,12 @@ while(<$tsv>){
 		my $seed_c=$tab[6];
 		my $query=$tab[12];
 		my $query_c=$tab[7];
-		if ($seq_len{$tab[12]}>$seq_len{$tab[11]}){
-			$seed=$tab[12];
-			$seed_c=$tab[7];
-			$query=$tab[11];
-			$query_c=$tab[6];
-		}
+#		if ($seq_len{$tab[12]}>$seq_len{$tab[11]}){
+#			$seed=$tab[12];
+#			$seed_c=$tab[7];
+#			$query=$tab[11];
+#			$query_c=$tab[6];
+#		}
 		$store{$query}{$seed}{"match"}+=$query_c*$pcent/100;
 		$store{$query}{$seed}{"cover"}+=$query_c;
 		print "##\n";
