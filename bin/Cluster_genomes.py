@@ -50,6 +50,8 @@ options.add_argument('-c', '--coverage', dest='coverage', default=80,
                      help='Percent of the sequence covered.')
 options.add_argument('-i', '--identity', dest='identity', default=95,
                      help='Percent identity')
+options.add_argument('-o', '--output-dir', dest='output_dir', default='Output',
+                     help='Directory to place output files')
 
 results = parser.parse_args()
 
@@ -73,15 +75,15 @@ def execute(command):
 if __name__ == '__main__':
 
     cwd = os.getcwd()
+    output_dir = os.path.join(cwd, results.output_dir)
 
-    os.mkdir('Outputs')
+    if not os.path.exists(output_dir):
+        os.mkdir(output_dir)
 
-    workdir = os.path.join(cwd, 'Outputs')
-
-    cp_inputs = 'cp {0} {1}'.format(results.fasta_fn, workdir)
+    cp_inputs = 'cp {0} {1}'.format(results.fasta_fn, output_dir)
     execute(cp_inputs)
 
-    os.chdir(workdir)
+    os.chdir(output_dir)
 
     identity = results.identity
     coverage = results.coverage
@@ -95,7 +97,7 @@ if __name__ == '__main__':
     with open('ClusterGenomes.out', 'w') as stdout_fh:
         stdout_fh.write(cluster_stdout + os.sep)
 
-    os.remove(results.fasta_fn)
+    os.remove(results.fasta_fn)  # chdir earlier, so it's only the duplicate, not the original
 
     print('Program Complete')
 
