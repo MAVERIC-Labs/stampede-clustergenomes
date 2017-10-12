@@ -96,8 +96,10 @@ if __name__ == '__main__':
 
     with open('ClusterGenomes.out', 'w') as stdout_fh:
         stdout_fh.write(cluster_stdout + os.sep)
-
-    os.remove(results.fasta_fn)  # chdir earlier, so it's only the duplicate, not the original
-
+        
+    try: 
+        os.remove(os.path.join(cwd, os.basename(results.fasta_fn)))  # chdir earlier, so it's only the duplicate, not the original
+    except Exception as e:
+        print('Error with removing file {}. This isnt a problem if the output directory contains *.clstr file. If it doesnt, check the *.err log file for any errors.'.format(os.basename(results.fasta_fn)))
     print('Program Complete')
 
